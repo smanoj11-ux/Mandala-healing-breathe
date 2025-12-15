@@ -127,15 +127,25 @@ class App {
             this.breathSpeedMultiplier = val;
         });
 
+        this.canvas.addEventListener('click', () => this.toggleUI());
+
         // Start Loop
         this.animate();
     }
 
     resize() {
+        // Fix for mobile 100vh issue
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
         this.mandala.resize(this.canvas.width, this.canvas.height);
         this.particles.resize(this.canvas.width, this.canvas.height);
+    }
+
+    toggleUI() {
+        const controls = document.querySelector('.controls-container');
+        if (controls) {
+            controls.classList.toggle('hidden');
+        }
     }
 
     setMood(mood) {

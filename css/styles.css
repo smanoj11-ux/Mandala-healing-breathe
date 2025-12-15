@@ -375,62 +375,148 @@ footer {
     box-shadow: 0 0 30px rgba(88, 166, 255, 0.4);
 }
 
-/* Mobile Responsiveness */
+/* Mobile Responsiveness & Bottom Sheet Design */
 @media (max-width: 768px) {
+    body {
+        /* Fix for mobile address bar resize jank */
+        min-height: -webkit-fill-available;
+    }
+
     .ui-layer {
         padding: 1rem;
+        justify-content: flex-start;
+        /* Header at top */
+    }
+
+    header {
+        width: 100%;
+        z-index: 20;
     }
 
     header h1 {
-        font-size: 1rem;
+        font-size: 1.2rem;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .status-indicators {
+        /* Smaller indicator on mobile */
+        transform: scale(0.9);
     }
 
     .status-indicators .label {
         display: none;
-        /* Hide 'Inhale/Exhale' text on small screens, keep dot */
     }
 
+    /* Move controls to bottom */
     .controls-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
         width: 100%;
         max-width: none;
-        align-items: center;
-        /* Center horizontally */
+        padding: 0;
+        gap: 0;
+        z-index: 50;
+        transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
     }
 
+    .controls-container.hidden {
+        transform: translateY(calc(100% - 60px));
+        /* Peak mode or fully hidden? Let's generic hide */
+        transform: translateY(110%);
+    }
+
+    /* Glass Panel becomes Bottom Sheet */
     .glass-panel {
+        border-radius: 20px 20px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 1.5rem;
         width: 100%;
-        padding: 1.2rem;
-        background: rgba(22, 27, 34, 0.85);
-        /* Slightly more opaque for readability */
+        background: rgba(22, 27, 34, 0.9);
+        /* More opaque */
+        margin-bottom: 0;
+        /* Add a handle for visual affordance */
+        position: relative;
     }
 
-    /* Stack mood buttons better on small screens */
+    .glass-panel::before {
+        content: '';
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+    }
+
+    /* Mood Buttons as Scrollable Row */
     .mood-buttons {
-        grid-template-columns: repeat(4, 1fr);
-        /* All in one row if possible, or 2x2 */
-        gap: 0.5rem;
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        gap: 0.8rem;
+        scrollbar-width: none;
+        /* Firefox */
+    }
+
+    .mood-buttons::-webkit-scrollbar {
+        display: none;
     }
 
     .mood-btn {
+        flex: 0 0 auto;
+        /* Don't shrink */
+        width: 80px;
         flex-direction: column;
-        font-size: 0.7rem;
-        padding: 0.6rem 0.2rem;
+        align-items: center;
+        text-align: center;
+        font-size: 0.75rem;
     }
 
     .mood-btn .icon {
-        font-size: 1.2rem;
-        margin-bottom: 0.2rem;
+        font-size: 1.4rem;
+        margin-bottom: 0.3rem;
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+        /* Merge panels visally or stack? */
+        /* Let's make the settings panel appear 'below' the moods or simpler? */
+        /* Actually, let's keep them stacked but tight */
+        border-radius: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 2rem;
+        /* Safe area for iPhone home bar */
+    }
+
+    /* Bigger Touch Targets */
+    .mood-btn,
+    .switch,
+    input[type=range] {
+        cursor: default;
+        /* Remove pointer on touch */
     }
 
     #landing-overlay h1 {
         font-size: 2.5rem;
-        padding: 0 1rem;
+        padding: 0 20px;
+    }
+
+    #start-btn {
+        padding: 1.2rem 4rem;
+        /* Larger touch area */
+        font-size: 1.1rem;
     }
 }
 
-@media (max-width: 480px) {
-    .mood-buttons {
-        grid-template-columns: 1fr 1fr;
-        /* 2x2 grid on very small phones */
-    }
+/* Touch Action Utility */
+canvas {
+    touch-action: none;
+    /* Prevent scrolling when dragging on canvas */
 }
+
+```
