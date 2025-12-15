@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing Mandala</title>
+    <meta name="description" content="A mindfulness application featuring a breathing, audio-reactive mandala.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Background Ambient Layer -->
+        <div class="ambient-bg"></div>
+
+        <!-- Main Canvas -->
+        <canvas id="mandala-canvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div class="ui-layer">
+            <header>
+                <h1>Breath & Flow</h1>
+                <div class="status-indicators">
+                    <div id="breath-indicator" class="indicator">
+                        <span class="dot"></span> <span class="label">Inhale</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="controls-container">
+                <!-- Mood Selector -->
+                <div class="glass-panel mood-panel">
+                    <h3>Mood</h3>
+                    <div class="mood-buttons">
+                        <button class="mood-btn active" data-mood="calm">
+                            <span class="icon">🌊</span> Calm
+                        </button>
+                        <button class="mood-btn" data-mood="focus">
+                            <span class="icon">🎯</span> Focus
+                        </button>
+                        <button class="mood-btn" data-mood="sleep">
+                            <span class="icon">🌙</span> Sleep
+                        </button>
+                        <button class="mood-btn" data-mood="energy">
+                            <span class="icon">🔥</span> Energy
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="glass-panel settings-panel">
+                    <div class="control-group">
+                        <label for="breath-toggle">Breathing Guide</label>
+                        <label class="switch">
+                            <input type="checkbox" id="breath-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label for="music-toggle">Healing Music</label>
+                        <label class="switch">
+                            <input type="checkbox" id="music-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label for="audio-toggle">Audio Reactive (Mic)</label>
+                        <label class="switch">
+                            <input type="checkbox" id="audio-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <label>Breathing Speed</label>
+                        <div class="slider-container">
+                            <span>Slow</span>
+                            <input type="range" id="speed-slider" min="1" max="5" step="0.1" value="3">
+                            <span>Fast</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer>
+                <p>Allow microphone access for audio reactivity.</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

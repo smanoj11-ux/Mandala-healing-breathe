@@ -1,6 +1,7 @@
 import { Mandala } from './mandala.js';
 import { AudioController } from './audio.js';
 import { MusicPlayer } from './music.js';
+import { ParticleSystem } from './particles.js';
 
 // Configuration
 const THEMES = {
@@ -30,6 +31,7 @@ class App {
     constructor() {
         this.canvas = document.getElementById('mandala-canvas');
         this.mandala = new Mandala(this.canvas);
+        this.particles = new ParticleSystem(this.canvas); // Init Particles
         this.audioController = new AudioController();
         this.musicPlayer = new MusicPlayer();
 
@@ -41,6 +43,8 @@ class App {
         this.speedSlider = document.getElementById('speed-slider');
         this.breathIndicator = document.getElementById('breath-indicator');
         this.appContainer = document.getElementById('app');
+        this.landingOverlay = document.getElementById('landing-overlay');
+        this.startBtn = document.getElementById('start-btn');
 
         // State
         this.isBreathingEnabled = true;
@@ -50,6 +54,7 @@ class App {
 
         // Initialize Music with default mood
         this.musicPlayer.setMood('calm');
+        this.particles.setTheme(THEMES['calm'].colors); // Init theme for particles
 
         this.startTime = Date.now();
 
@@ -63,6 +68,23 @@ class App {
     }
 
     init() {
+        // Landing Page Interaction
+        if (this.startBtn) {
+            this.startBtn.addEventListener('click', () => {
+                // Initialize Audio Contexts on user gesture
+                this.musicPlayer.init();
+
+                // Hide Overlay
+                this.landingOverlay.classList.add('hidden');
+
+                // Auto-start music
+                this.musicPlayer.toggle(true);
+
+                // Sync UI Toggle
+                if (this.musicToggle) this.musicToggle.checked = true;
+            });
+        }
+
         // Resize handling
         window.addEventListener('resize', () => this.resize());
         this.resize();
@@ -113,6 +135,7 @@ class App {
         this.canvas.width = window.innerWidth;
         this.canvas.height = window.innerHeight;
         this.mandala.resize(this.canvas.width, this.canvas.height);
+        this.particles.resize(this.canvas.width, this.canvas.height);
     }
 
     setMood(mood) {
@@ -121,6 +144,7 @@ class App {
 
         // Update Mandala
         this.mandala.setTheme(theme.colors);
+        this.particles.setTheme(theme.colors);
         this.musicPlayer.setMood(mood);
 
         // Update UI
@@ -188,11 +212,13 @@ class App {
         const elapsed = now - this.startTime;
 
         let breathFactor = 0.5; // Default middle
+        let currentPhase = 'Hold'; // Default
         let audioLevel = 0;
 
         if (this.isBreathingEnabled) {
             const state = this.getBreathState(elapsed);
             breathFactor = state.factor;
+            currentPhase = state.phase;
 
             // Update UI text
             const dot = this.breathIndicator.querySelector('.dot');
@@ -217,9 +243,17 @@ class App {
             audioLevel = this.audioController.getVolume();
         }
 
+        // Add Audio Level to Breath for "Energy"
+        // If music loud, pulse more
+        // Use a slight base wobble
+
         // Draw Mandala
         // time passed in seconds
         this.mandala.draw(elapsed / 1000, breathFactor, audioLevel);
+
+        // Draw Particles on top
+        this.particles.update(breathFactor, currentPhase);
+        this.particles.draw();
 
         requestAnimationFrame(() => this.animate());
     }

@@ -5,19 +5,22 @@
     --primary-color: #58a6ff;
     --secondary-color: #1f6feb;
     --accent-color: #3fb950;
-    
+
     --glass-bg: rgba(22, 27, 34, 0.6);
     --glass-border: rgba(240, 246, 252, 0.1);
     --glass-blur: 12px;
-    
+
     --font-family: 'Outfit', sans-serif;
-    
+
     /* Animation Timings */
-    --breath-duration: 8s; /* 4s in, 4s out approx */
+    --breath-duration: 8s;
+    /* 4s in, 4s out approx */
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -27,7 +30,8 @@ body {
     font-family: var(--font-family);
     background-color: var(--bg-color);
     color: var(--text-color);
-    overflow: hidden; /* Canvas takes full screen */
+    overflow: hidden;
+    /* Canvas takes full screen */
     width: 100vw;
     height: 100vh;
     transition: background-color 1s ease;
@@ -59,7 +63,8 @@ body {
     width: 100%;
     height: 100%;
     z-index: 10;
-    pointer-events: none; /* Let clicks pass through to canvas if needed, but we have panels */
+    pointer-events: none;
+    /* Let clicks pass through to canvas if needed, but we have panels */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -117,12 +122,14 @@ header h1 {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    align-items: flex-end; /* Align to right side */
+    align-items: flex-end;
+    /* Align to right side */
     pointer-events: none;
     margin-top: auto;
     margin-bottom: auto;
     max-width: 350px;
-    align-self: flex-end; /* Pin to the right */
+    align-self: flex-end;
+    /* Pin to the right */
 }
 
 /* Glass Panels */
@@ -135,12 +142,12 @@ header h1 {
     padding: 1.5rem;
     pointer-events: auto;
     width: 100%;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .glass-panel:hover {
-    border-color: rgba(255,255,255, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .glass-panel h3 {
@@ -149,7 +156,7 @@ header h1 {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: rgba(255,255,255,0.7);
+    color: rgba(255, 255, 255, 0.7);
 }
 
 /* Mood Buttons */
@@ -160,7 +167,7 @@ header h1 {
 }
 
 .mood-btn {
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid transparent;
     border-radius: 12px;
     color: var(--text-color);
@@ -175,13 +182,28 @@ header h1 {
 }
 
 .mood-btn:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes pulse-border {
+    0% {
+        box-shadow: 0 0 12px rgba(88, 166, 255, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(88, 166, 255, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 12px rgba(88, 166, 255, 0.2);
+    }
 }
 
 .mood-btn.active {
-    background: rgba(255,255,255,0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-color: var(--primary-color);
     box-shadow: 0 0 12px rgba(88, 166, 255, 0.2);
+    animation: pulse-border 2s infinite ease-in-out;
 }
 
 /* Toggles & Sliders */
@@ -225,7 +247,7 @@ header h1 {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(255,255,255,0.1);
+    background-color: rgba(255, 255, 255, 0.1);
     transition: .4s;
 }
 
@@ -238,7 +260,7 @@ header h1 {
     bottom: 3px;
     background-color: white;
     transition: .4s;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .slider.round {
@@ -249,11 +271,11 @@ header h1 {
     border-radius: 50%;
 }
 
-input:checked + .slider {
+input:checked+.slider {
     background-color: var(--primary-color);
 }
 
-input:checked + .slider::before {
+input:checked+.slider::before {
     transform: translateX(20px);
 }
 
@@ -281,13 +303,13 @@ input[type=range]::-webkit-slider-thumb {
     background: var(--text-color);
     cursor: pointer;
     margin-top: -6px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 input[type=range]::-webkit-slider-runnable-track {
     width: 100%;
     height: 4px;
-    background: rgba(255,255,255,0.2);
+    background: rgba(255, 255, 255, 0.2);
     border-radius: 2px;
 }
 
@@ -299,19 +321,116 @@ footer {
     pointer-events: none;
 }
 
+/* Landing Overlay */
+#landing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1b2836 0%, #0d1117 100%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#landing-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#landing-overlay h1 {
+    font-size: 4rem;
+    font-weight: 200;
+    letter-spacing: 0.2em;
+    margin-bottom: 2rem;
+    background: linear-gradient(to right, #fff, #58a6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#start-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-family: var(--font-family);
+    letter-spacing: 0.1em;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+}
+
+#start-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(88, 166, 255, 0.4);
+}
+
 /* Mobile Responsiveness */
-@media (max-width: 600px) {
-    .controls-container {
-        width: 100%;
-        max-width: none;
-        align-self: center;
-    }
-    
+@media (max-width: 768px) {
     .ui-layer {
         padding: 1rem;
     }
 
+    header h1 {
+        font-size: 1rem;
+    }
+
+    .status-indicators .label {
+        display: none;
+        /* Hide 'Inhale/Exhale' text on small screens, keep dot */
+    }
+
+    .controls-container {
+        width: 100%;
+        max-width: none;
+        align-items: center;
+        /* Center horizontally */
+    }
+
     .glass-panel {
-        padding: 1rem;
+        width: 100%;
+        padding: 1.2rem;
+        background: rgba(22, 27, 34, 0.85);
+        /* Slightly more opaque for readability */
+    }
+
+    /* Stack mood buttons better on small screens */
+    .mood-buttons {
+        grid-template-columns: repeat(4, 1fr);
+        /* All in one row if possible, or 2x2 */
+        gap: 0.5rem;
+    }
+
+    .mood-btn {
+        flex-direction: column;
+        font-size: 0.7rem;
+        padding: 0.6rem 0.2rem;
+    }
+
+    .mood-btn .icon {
+        font-size: 1.2rem;
+        margin-bottom: 0.2rem;
+    }
+
+    #landing-overlay h1 {
+        font-size: 2.5rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .mood-buttons {
+        grid-template-columns: 1fr 1fr;
+        /* 2x2 grid on very small phones */
     }
 }
